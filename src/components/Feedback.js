@@ -28,11 +28,10 @@ import axios from "axios";
 import { Urlconstant } from "./constant/Urlconstant";
 import Swal from "sweetalert2";
 import api from "./interceptors/axiosConfig";
-import { useNavigate } from "react-router-dom";
+import ServerError from "./error/ServerError";
 
 export const Feedback = () => {
   const [serverDown, setServerDown] = useState(false);
-  const navigate = useNavigate();
   const serverError = useSelector((state) => state.dropdowns.serverError);
   const dispatch = useDispatch();
   const { batchName, courseName } = useSelector((state) => state.dropdowns);
@@ -295,13 +294,9 @@ export const Feedback = () => {
     }
   };
 
-  useEffect(() => {
-    if (serverDown || serverError) {
-      navigate("/server-error", {
-        replace: true,
-      });
-    }
-  }, [serverDown, serverError, navigate]);
+  if (serverDown || serverError) {
+    return <ServerError />;
+  }
 
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>

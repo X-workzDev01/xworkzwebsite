@@ -11,9 +11,9 @@ import {
   Box,
   Alert,
   Container,
-  IconButton, // Import IconButton
+  IconButton,
 } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close"; // Import the Close icon
+import CloseIcon from "@mui/icons-material/Close";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Checkmark } from "react-checkmark";
@@ -22,22 +22,24 @@ import "./Home.css";
 import { Urlconstant } from "./constant/Urlconstant";
 import { useSelector } from "react-redux";
 import api from "./interceptors/axiosConfig";
-import { useNavigate } from "react-router-dom";
+import ServerError from "./error/ServerError";
 
 export const Register = () => {
   const dropdown = useSelector((state) => state.dropdowns.dropdown);
+
   const [usnCheck, setUsnCheck] = useState("");
   const [isopen, setIsopen] = useState(false);
   const [save, setSave] = useState("");
   const [btn, setbtn] = useState(false);
   const [registerData, setRegisterData] = useState({});
   const [autoSetWhatsAppNumber, setAutoSetWhatsAppNumber] = useState("");
+
   const [yearOfPassedOut] = useState([
     2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028,
   ]);
 
   const serverError = useSelector((state) => state.dropdowns.serverError);
-  const navigate = useNavigate();
+
   const [phoneNumberError, setPhoneNumberError] = useState("");
   const [wattsappNumberError, setWattsappNumberError] = useState("");
   const [usnError, setUsnError] = useState("");
@@ -78,6 +80,7 @@ export const Register = () => {
     if (name === "contactNumber") {
       numberCheckApi(registerData.contactNumber, name);
     }
+
     if (name === "wattsAppNumber" || autoSetWhatsAppNumber !== "") {
       if (name === "") {
         numberCheckApi(registerData.wattsAppNumber, name);
@@ -139,6 +142,7 @@ export const Register = () => {
             setNumberCheck(null);
           }
         }
+
         if (name === "wattsAppNumber" && number.length === 10) {
           if (
             response.status === 200 &&
@@ -163,11 +167,13 @@ export const Register = () => {
   const handleSetData = (e) => {
     const re = /^\d{0,9}$/;
     setSave("");
+
     const { name, value } = e.target;
 
     if (name === "contactNumber") {
       setAutoSetWhatsAppNumber(value);
     }
+
     setRegisterData({ ...registerData, [name]: value });
 
     if (name === "email") {
@@ -199,6 +205,7 @@ export const Register = () => {
         setRegisterData.usn("");
       }
     }
+
     if (name === "contactNumber") {
       if (!value || re.test(value)) {
         setPhoneNumberError("Contact number is required *");
@@ -213,6 +220,7 @@ export const Register = () => {
         setPhoneNumberError("");
       }
     }
+
     if (name === "wattsAppNumber") {
       if (!value || re.test(value)) {
         setAutoSetWhatsAppNumber("");
@@ -232,6 +240,7 @@ export const Register = () => {
       }
     }
   };
+
   const verifyEmail = (email) => {
     api
       .get(`${Urlconstant.url}api/verify-email?email=${email}`)
@@ -266,6 +275,7 @@ export const Register = () => {
         }
       });
   };
+
   const handleEmailVeryfy = (e) => {
     if (emailCheck === "" && emailError === "") {
       verifyEmail(e.target.value);
@@ -300,7 +310,9 @@ export const Register = () => {
   useEffect(() => {
     setRegisterData({});
   }, [save]);
+
   let isDiesabled;
+
   if (registerData !== null) {
     isDiesabled =
       !registerData.email ||
@@ -327,7 +339,9 @@ export const Register = () => {
 
   const handleSubmit = () => {
     setbtn(true);
+
     let offeredAs;
+
     if (registerData.yop === 2025) {
       offeredAs = "CSR Offered";
       // offeredAs = "INTERNSHIP";
@@ -337,6 +351,7 @@ export const Register = () => {
     } else {
       offeredAs = "Non-CSR Offered";
     }
+
     const registerDto = {
       basicInfo: {
         contactNumber: registerData.contactNumber,
@@ -356,9 +371,9 @@ export const Register = () => {
 
     api
       .post(Urlconstant.url + "api/csr/register", registerDto)
-
       .then((response) => {
         setIsopen(true);
+
         setTimeout(() => {
           setRegisterData([]);
           setAutoSetWhatsAppNumber("");
@@ -368,22 +383,17 @@ export const Register = () => {
           setIsopen(false);
         }, 4000);
       })
-
       .catch((error) => {
         setbtn(false);
+
         if (checkServerIssue(error)) {
           setServerDown(true);
         }
       });
   };
-
-  useEffect(() => {
-    if (serverDown || serverError) {
-      navigate("/server-error", {
-        replace: true,
-      });
-    }
-  }, [serverDown, serverError, navigate]);
+  if (serverDown || serverError) {
+    return <ServerError />;
+  }
 
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
@@ -447,8 +457,7 @@ export const Register = () => {
               sx={{ backgroundColor: "rgba(255,255,255,0.2)", color: "white" }}
             >
               <Typography variant="body2">
-                CSR Internship Program open for students graduating in
-                2026.{" "}
+                CSR Internship Program open for students graduating in 2026.
               </Typography>
             </Alert>
           </Grid>
@@ -470,6 +479,7 @@ export const Register = () => {
               >
                 REGISTER HERE
               </Typography>
+
               <Typography variant="body1" sx={{ color: "text.secondary" }}>
                 Join our Java Enterprise Application program
               </Typography>
@@ -705,13 +715,18 @@ export const Register = () => {
             <Alert severity="info" sx={{ mt: 3 }}>
               <Typography variant="body2">
                 <strong>Note:</strong> The CSR Internship Program is open only
-                to 2026 YOP students. If your college is not listed, choose
-                "Others".{" "}
+                to 2027 YOP students. If your college is not listed, choose
+                "Others".
               </Typography>
             </Alert>
 
             <Box
-              sx={{ mt: 2, p: 2, backgroundColor: "#f5f5f5", borderRadius: 1 }}
+              sx={{
+                mt: 2,
+                p: 2,
+                backgroundColor: "#f5f5f5",
+                borderRadius: 1,
+              }}
             >
               <Typography
                 variant="body2"
@@ -772,7 +787,7 @@ export const Register = () => {
           borderRadius: "12px",
           textAlign: "center",
           backgroundColor: "#FFFFFF",
-          position: "relative", // Added for positioning the close button
+          position: "relative",
         }}
       >
         {/* Close Button */}
@@ -801,11 +816,12 @@ export const Register = () => {
           <Typography variant="body1" sx={{ mb: 3 }}>
             Please contact our HR team for assistance.
           </Typography>
+
           <Box
             sx={{
               display: "flex",
               flexDirection: "column",
-              alignItems: "center", // This will center the items
+              alignItems: "center",
               mt: 3,
               mb: 3,
             }}
