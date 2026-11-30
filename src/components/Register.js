@@ -35,7 +35,7 @@ export const Register = () => {
   const [autoSetWhatsAppNumber, setAutoSetWhatsAppNumber] = useState("");
 
   const [yearOfPassedOut] = useState([
-    2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028,
+    2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030,
   ]);
 
   const serverError = useSelector((state) => state.dropdowns.serverError);
@@ -342,12 +342,12 @@ export const Register = () => {
 
     let offeredAs;
 
-    if (registerData.yop === 2025) {
+    if (registerData.yop === 2026) {
       offeredAs = "CSR Offered";
       // offeredAs = "INTERNSHIP";
       //offeredAs = "Non-CSR Offered";
-    } else if (registerData.yop === 2026 || registerData.yop === 2027) {
-      offeredAs = "INTERNSHIP";
+    } else if (registerData.yop === 2028 || registerData.yop === 2027) {
+      offeredAs = "Internship";
     } else {
       offeredAs = "Non-CSR Offered";
     }
@@ -457,7 +457,7 @@ export const Register = () => {
               sx={{ backgroundColor: "rgba(255,255,255,0.2)", color: "white" }}
             >
               <Typography variant="body2">
-                CSR Internship Program open for students graduating in 2026.
+                CSR Internship Program open for students graduating in 2027.
               </Typography>
             </Alert>
           </Grid>
@@ -670,7 +670,7 @@ export const Register = () => {
                     registerData.yop
                       ? registerData.yop === 2025
                         ? "CSR"
-                        : registerData.yop === 2026 || registerData.yop === 2027
+                        : registerData.yop === 2028 || registerData.yop === 2027
                           ? "INTERNSHIP"
                           : "Non CSR"
                       : ""

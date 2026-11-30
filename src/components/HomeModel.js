@@ -35,8 +35,8 @@ const HomeModel = () => {
           </div>
           <div className="d-flex justify-content-center ">
             <p className="text-black fw-bolder fs-2">
-              <span className="fw-bolder text-danger">FREE</span> 3 months class
-              for 2025 Graduates Starting from July month{" "}
+              <span className="fw-bolder text-danger">FREE</span> One Week class
+              for any Graduates{" "}
             </p>
           </div>
           <div className="d-flex justify-content-center ">
