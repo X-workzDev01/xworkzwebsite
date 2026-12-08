@@ -71,6 +71,15 @@
   text-decoration: none;
 }
 
+.footer-social-icon i {
+  height: 40px;
+  width: 40px;
+  text-align: center;
+  line-height: 40px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
 .footer-social-icon a:hover {
   transform: translateY(-3px);
 }

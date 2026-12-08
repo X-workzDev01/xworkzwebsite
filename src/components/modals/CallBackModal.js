@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Modal } from 'react-bootstrap';
+import "./CallBackModal.css";
 
 const CallBackModal = ({ show, onClose }) => {
   const [activeForm, setActiveForm] = useState('general');

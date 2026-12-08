@@ -1,5 +1,5 @@
-/* GENERAL STYLES */
-* {
+.testimonials,
+.testimonials * {
   margin: 0;
   padding: 0;
   font-family: 'Poppins', sans-serif;
@@ -15,10 +15,10 @@
   position: relative;
   width: 100%;
   padding: 50px 0;
-  animation: fadeIn 1.5s ease-in-out;
+  animation: testimonialsFadeIn 1.5s ease-in-out;
 }
 
-@keyframes fadeIn {
+@keyframes testimonialsFadeIn {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -54,7 +54,7 @@
   margin: 0 auto;
 }
 
-.wrapper {
+.testimonials .wrapper {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -63,7 +63,7 @@
 }
 
 /* TESTIMONIAL CARD */
-.testimonial-card {
+.testimonials .testimonial-card {
   position: relative;
   width: 100%;
   max-width: 400px;
@@ -74,17 +74,17 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.testimonial-card:hover {
+.testimonials .testimonial-card:hover {
   transform: translateY(-10px);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
 }
 
 /* CARD HEADER (NAME & RATING) */
-.testimonial-card .card-header {
+.testimonials .testimonial-card .card-header {
   margin-bottom: 20px;
 }
 
-.testimonial-card h2 {
+.testimonials .testimonial-card h2 {
   background: linear-gradient(45deg, #ff5e14, #ff014f);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -94,14 +94,14 @@
 }
 
 /* CARD BODY (REVIEW CONTENT & QUOTES) */
-.testimonial-card .card-body {
+.testimonials .testimonial-card .card-body {
   position: relative;
   font-size: 1rem;
   line-height: 1.6;
   color: #555;
 }
 
-.testimonial-card .quote-icon {
+.testimonials .testimonial-card .quote-icon {
   font-size: 3rem;
   background: linear-gradient(45deg, #ff5e14, #ff014f);
   -webkit-background-clip: text;
@@ -110,19 +110,19 @@
   opacity: 0.8;
 }
 
-.testimonial-card .quote-icon.left {
+.testimonials .testimonial-card .quote-icon.left {
   top: -20px;
   left: -10px;
 }
 
-.testimonial-card .quote-icon.right {
+.testimonials .testimonial-card .quote-icon.right {
   bottom: -15px;
   right: -10px;
 }
 
 /* READ MORE/LESS LINKS */
-.read-more-link,
-.read-less-link {
+.testimonials .read-more-link,
+.testimonials .read-less-link {
   color: #ff5e14;
   font-weight: 600;
   text-decoration: none;
@@ -130,14 +130,14 @@
   transition: color 0.3s ease;
 }
 
-.read-more-link:hover,
-.read-less-link:hover {
+.testimonials .read-more-link:hover,
+.testimonials .read-less-link:hover {
   color: #ff014f;
 }
 
 /* RESPONSIVE DESIGN */
 @media (max-width: 1024px) {
-  .wrapper {
+  .testimonials .wrapper {
     padding: 0 30px;
   }
 }
@@ -151,12 +151,12 @@
     font-size: 2rem;
   }
 
-  .wrapper {
+  .testimonials .wrapper {
     padding: 0 15px;
     gap: 20px;
   }
 
-  .testimonial-card {
+  .testimonials .testimonial-card {
     max-width: 100%;
     padding: 20px;
   }
@@ -172,28 +172,28 @@
     padding: 0 15px;
   }
   
-  .wrapper {
+  .testimonials .wrapper {
     padding: 0 10px;
   }
   
-  .testimonial-card {
+  .testimonials .testimonial-card {
     padding: 15px;
   }
   
-  .testimonial-card h2 {
+  .testimonials .testimonial-card h2 {
     font-size: 1.3rem;
   }
   
-  .testimonial-card .quote-icon {
+  .testimonials .testimonial-card .quote-icon {
     font-size: 2.5rem;
   }
   
-  .testimonial-card .quote-icon.left {
+  .testimonials .testimonial-card .quote-icon.left {
     top: -15px;
     left: -5px;
   }
   
-  .testimonial-card .quote-icon.right {
+  .testimonials .testimonial-card .quote-icon.right {
     bottom: -10px;
     right: -5px;
   }
