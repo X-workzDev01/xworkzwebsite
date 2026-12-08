@@ -45,11 +45,11 @@
 }
 
 /* ================= Section Header ================= */
-.section-header {
+.about-page .section-header {
   margin-bottom: 50px;
 }
 
-.section-tag {
+.about-page .section-tag {
   display: inline-block;
   background: #f0094a;
   color: white;
@@ -61,17 +61,17 @@
   letter-spacing: 0.5px;
 }
 
-.section-header h2 {
+.about-page .section-header h2 {
   font-size: 2.5rem;
   font-weight: 700;
   margin-bottom: 15px;
 }
 
-.section-header h2 span {
+.about-page .section-header h2 span {
   color: #f0094a;
 }
 
-.subtitle {
+.about-page .section-header .subtitle {
   font-size: 1.1rem;
   color: #666;
   max-width: 600px;
@@ -471,7 +471,7 @@
   margin: 0;
 }
 
-.counter {
+.about-page .counter {
   transition: all 1s ease-out;
 }
 
@@ -518,31 +518,34 @@
   }
 }
 
-.fade-in {
+.about-page .fade-in {
   opacity: 0;
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
-.fade-in.active {
+
+.about-page .fade-in.active {
   opacity: 1;
   transform: translateY(0);
 }
 
-.slide-in.left {
+.about-page .slide-in.left {
   opacity: 0;
   transform: translateX(-30px);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
-.slide-in.left.active {
+
+.about-page .slide-in.left.active {
   opacity: 1;
   transform: translateX(0);
 }
 
-.zoom-in {
+.about-page .zoom-in {
   opacity: 0;
   transform: scale(0.95);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
-.zoom-in.active {
+
+.about-page .zoom-in.active {
   opacity: 1;
   transform: scale(1);
 }
@@ -577,7 +580,7 @@
     font-size: 2.2rem;
   }
 
-  .section-header h2 {
+  .about-page .section-header h2 {
     font-size: 2rem;
   }
 
@@ -600,15 +603,16 @@
     font-size: 2rem;
   }
 
-  .section-header h2 {
+  .about-page .section-header h2 {
     font-size: 1.8rem;
   }
 
   .about-info h2 {
     font-size: 1.8rem;
   }
+
   .team-integrated {
-    padding: 100px 0;
+    padding: 60px 0;
     background: #f9f9fb;
   }
 }

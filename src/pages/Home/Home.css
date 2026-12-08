@@ -104,21 +104,21 @@
   padding: 80px 0;
 }
 
-.heading {
+.about-new .heading {
   margin-bottom: 50px;
 }
 
-.heading h2 {
+.about-new .heading h2 {
   font-size: 2.5rem;
   font-weight: 700;
   margin-bottom: 20px;
 }
 
-.heading h2 span {
+.about-new .heading h2 span {
   color: #ff014f;
 }
 
-.heading p {
+.about-new .heading p {
   font-size: 1.1rem;
   color: #878e99;
   line-height: 1.6;
@@ -169,160 +169,6 @@
   font-size: 3rem;
   color: #ff014f;
   margin-bottom: 15px;
-}
-
-/* Marquee styles for Recruitment Partners and Gallery */
-.marquee-container {
-  width: 100%;
-  overflow: hidden;
-  position: relative;
-  padding: 40px 0;
-  background: linear-gradient(to right, #f8f9fa, #e9ecef, #f8f9fa);
-}
-
-.marquee-content {
-  display: flex;
-  animation: marquee 25s linear infinite;
-  padding: 20px 0;
-}
-
-.marquee-content:hover {
-  animation-play-state: paused;
-}
-
-.marquee-item {
-  flex: 0 0 auto;
-  margin: 0 30px;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.marquee-item:hover {
-  transform: scale(1.1);
-}
-
-/* For Our Journey In Moments gallery */
-.gallery-marquee {
-  height: 280px;
-}
-
-.gallery-item {
-  height: 240px;
-  width: 360px;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-  transition: all 0.4s ease;
-  position: relative;
-}
-
-.gallery-item::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.7));
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: 1;
-}
-
-.gallery-item:hover::before {
-  opacity: 1;
-}
-
-.gallery-item:hover {
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-  transform: translateY(-8px);
-}
-
-.gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.gallery-item:hover img {
-  transform: scale(1.05);
-}
-
-/* For Recruitment Partners */
-.partners-marquee {
-  height: 160px;
-}
-
-.partner-item {
-  height: 120px;
-  width: 220px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-}
-
-.partner-item:hover {
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-  transform: translateY(-5px);
-}
-
-.partner-item img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  filter: grayscale(50%);
-  transition: filter 0.3s ease;
-}
-
-.partner-item:hover img {
-  filter: grayscale(0%);
-}
-
-/* Academic Partners - Remove frames and add marquee */
-.academic-partners {
-  background: none !important;
-  padding: 80px 0;
-}
-
-.academic-marquee {
-  height: 180px;
-}
-
-.academic-item {
-  height: 140px;
-  width: 240px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: white;
-  border-radius: 12px;
-  padding: 25px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
-}
-
-.academic-item:hover {
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
-  transform: translateY(-5px);
-}
-
-.academic-item img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  transition: transform 0.3s ease;
-}
-
-.academic-item:hover img {
-  transform: scale(1.1);
 }
 
 /* Marquee animation */
@@ -474,10 +320,6 @@
     font-size: 2.8rem;
   }
   
-  .marquee-item {
-    margin: 0 20px;
-  }
-  
   .section-title h2 {
     font-size: 2.2rem;
   }
@@ -500,7 +342,7 @@
     margin-top: 5px;
   }
   
-  .heading h2 {
+  .about-new .heading h2 {
     font-size: 2rem;
   }
   
@@ -513,15 +355,6 @@
     margin-top: 30px;
   }
   
-  .marquee-content {
-    animation-duration: 35s;
-  }
-  
-  .gallery-item {
-    width: 280px;
-    height: 200px;
-  }
-  
   .section-title h2 {
     font-size: 2rem;
   }
@@ -532,11 +365,11 @@
     font-size: 1.8rem;
   }
   
-  .heading h2 {
+  .about-new .heading h2 {
     font-size: 1.8rem;
   }
   
-  .heading p {
+  .about-new .heading p {
     font-size: 1rem;
   }
   
@@ -544,37 +377,6 @@
     width: 140px;
     height: 45px;
     font-size: 1rem;
-  }
-  
-  .marquee-content {
-    animation-duration: 45s;
-  }
-  
-  .gallery-marquee {
-    height: 220px;
-  }
-  
-  .gallery-item {
-    width: 220px;
-    height: 180px;
-  }
-  
-  .partners-marquee {
-    height: 130px;
-  }
-  
-  .partner-item {
-    height: 90px;
-    width: 160px;
-  }
-  
-  .academic-marquee {
-    height: 150px;
-  }
-  
-  .academic-item {
-    height: 110px;
-    width: 180px;
   }
   
   .section-title h2 {
