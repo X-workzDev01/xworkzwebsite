@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Course.css";
 import axios from "axios";
-import RegisterPopup from "./RegisterPopup"; 
+import RegisterPopup from "../../components/modals/RegisterPopup"; 
 
 const importAll = (r) => {
   let images = {};
@@ -12,8 +12,9 @@ const importAll = (r) => {
   return images;
 };
 
-const images = importAll(require.context('../img', false, /\.(png|jpe?g|svg)$/));
-
+const images = importAll(
+  require.context('../../assets/images', false, /\.(png|jpe?g|svg)$/)
+);
 const Course = ({ id }) => {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);

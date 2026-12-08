@@ -1,4 +1,4 @@
-import { Urlconstant } from "../constant/Urlconstant";
+import { Urlconstant } from "../constants/Urlconstant";
 
 export const sendServerAlert = async (bodyMessage) => {
   try {

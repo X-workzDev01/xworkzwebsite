@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
-import { Team } from "./Team";
+import { Team } from "../Team/Team";
 import "./About.css";
-import { Gallery } from "./Gallery";
+import { Gallery } from "../Gallery/Gallery";
 
 export const About = () => {
   useEffect(() => {

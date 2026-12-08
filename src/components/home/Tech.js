@@ -1,24 +1,24 @@
 import React from "react";
 import "./Tech.css";
 
-// Import all your images
-import spring from "../img/spring.png";
-import java from "../img/java.png";
-import mySql from "../img/mysql.png";
-import angular from "../img/angular.png";
-import html from "../img/html.png";
-import css from "../img/css.png";
-import hibernate from "../img/hibernate.png";
-import javaScript from "../img/javaScript.png";
-import git from "../img/git.png";
-import python from "../img/python.png";
-import genAi from "../img/gen-ai.png";
-import springAi from "../img/spring-ai.png";
-import jquery from "../img/jquery.png";
-import bootstrap from "../img/bootstrap.png";
-import django from "../img/django.png";
-import flask from "../img/flask.png";
-import datajpa from "../img/datajpa.png";
+// Import all your imaassets/images
+import spring from "../../assets/images/spring.png";
+import java from "../../assets/images/java.png";
+import mySql from "../../assets/images/mysql.png";
+import angular from "../../assets/images/angular.png";
+import html from "../../assets/images/html.png";
+import css from "../../assets/images/css.png";
+import hibernate from "../../assets/images/hibernate.png";
+import javaScript from "../../assets/images/javaScript.png";
+import git from "../../assets/images/git.png";
+import python from "../../assets/images/python.png";
+import genAi from "../../assets/images/gen-ai.png";
+import springAi from "../../assets/images/spring-ai.png";
+import jquery from "../../assets/images/jquery.png";
+import bootstrap from "../../assets/images/bootstrap.png";
+import django from "../../assets/images/django.png";
+import flask from "../../assets/images/flask.png";
+import datajpa from "../../assets/images/datajpa.png";
 
 export const Tech = () => {
   const technologies = [

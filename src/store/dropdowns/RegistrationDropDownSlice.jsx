@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { Urlconstant } from "../../components/constant/Urlconstant";
-import api from "../../components/interceptors/axiosConfig";
+import { Urlconstant } from "../../constants/Urlconstant";
+import api from "../../api/axiosConfig";
 
 export const fetchDropdown = createAsyncThunk(
 

@@ -3,17 +3,16 @@ import { Link } from "react-router-dom";
 import { WhatsAppWidget } from "react-whatsapp-widget";
 import "react-whatsapp-widget/dist/index.css";
 import Typewriter from "typewriter-effect";
-import code from "../img/coding_img.png";
+import code from "../../assets/images/coding_img.png";
 import Banner from "./Banner";
 import "./Home.css";
-import { Tech } from "./Tech";
-import WhyXworkz from "./WhyXworkz";
-import Course from "./Course";
+import {Tech} from "../../components/home/Tech";
+import WhyXworkz from "../../components/home/WhyXworkz";
+import Course from "../Course/Course";
 import AcademicPartners from "./AcademicPartners";
 import Companies from "./Companies";
-import { Gallery } from "./Gallery";
+import { Gallery } from "../Gallery/Gallery";
 import RecognizedBy from "./RecognizedBy";
-
 
 const Home = (props) => {
   return (

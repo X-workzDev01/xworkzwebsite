@@ -1,5 +1,5 @@
-import api from "../interceptors/axiosConfig";
-import { Urlconstant } from "../constant/Urlconstant";
+import api from "../api/axiosConfig";
+import { Urlconstant } from "../constants/Urlconstant";
 import { sendServerAlert } from "./sendServerAlert";
 
 let monitorStarted = false;

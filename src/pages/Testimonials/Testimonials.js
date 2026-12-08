@@ -4,7 +4,7 @@ import "./Testimonials.css"
 import "swiper/css";
 import { Rating } from 'semantic-ui-react'
 import ReactReadMoreReadLess from "react-read-more-read-less";
-import review from "../data/Reviews.json"
+import review from "../../data/Reviews.json"
 
 const Testimonials = () => {
   const [reviewData, setReviewData] = useState([]);

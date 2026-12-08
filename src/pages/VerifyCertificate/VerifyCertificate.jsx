@@ -8,7 +8,7 @@ import {
   DialogTitle,
   DialogContent
 } from "@mui/material";
-import { Urlconstant } from "./constant/Urlconstant";
+import { Urlconstant } from "../../constants/Urlconstant";
 import { useParams } from "react-router-dom";
 
 const VerifyCertificate = () => {

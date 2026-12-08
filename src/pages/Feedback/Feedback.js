@@ -21,14 +21,14 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   fetchBatchName,
   getBatchNameByCourseDetails,
-} from "../store/dropdowns/RegistrationDropDownSlice";
-import { RegularClassFeedbackForm } from "./RegularClassFeedbackForm";
-import { WorkshopFeedbackForm } from "./WorkshopFeedbackForm";
+} from "../../store/dropdowns/RegistrationDropDownSlice";
+import { RegularClassFeedbackForm } from "../../components/forms/RegularClassFeedbackForm";
+import { WorkshopFeedbackForm } from "../../components/forms/WorkshopFeedbackForm";
 import axios from "axios";
-import { Urlconstant } from "./constant/Urlconstant";
+import { Urlconstant } from "../../constants/Urlconstant";
 import Swal from "sweetalert2";
-import api from "./interceptors/axiosConfig";
-import ServerError from "./error/ServerError";
+import api from "../../api/axiosConfig";
+import ServerError from "../../components/error/ServerError";
 
 export const Feedback = () => {
   const [serverDown, setServerDown] = useState(false);

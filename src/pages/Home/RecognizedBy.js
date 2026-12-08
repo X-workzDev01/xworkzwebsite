@@ -1,9 +1,8 @@
 import React from "react";
 import "./RecognizedBy.css";
-// Import your images
-import xworkzCertificate from "../img/xworkz-certificate.png"; 
-import msmeLogo from "../img/msme-logo.png";
-import internshipCertificate from "../img/Internship.jpg"; // Add this import
+import xworkzCertificate from "../../assets/images/xworkz-certificate.png";
+import msmeLogo from "../../assets/images/msme-logo.png";
+import internshipCertificate from "../../assets/images/Internship.jpg";
 
 const RecognizedBy = () => {
   return (

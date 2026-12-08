@@ -14,15 +14,15 @@ import {
   IconButton,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Checkmark } from "react-checkmark";
 import Popup from "reactjs-popup";
-import "./Home.css";
-import { Urlconstant } from "./constant/Urlconstant";
+import "../Home/Home.css";
+import { Urlconstant } from "../../constants/Urlconstant";
 import { useSelector } from "react-redux";
-import api from "./interceptors/axiosConfig";
-import ServerError from "./error/ServerError";
+import api from "../../api/axiosConfig";
+import ServerError from "../../components/error/ServerError";
+
 
 export const Register = () => {
   const dropdown = useSelector((state) => state.dropdowns.dropdown);
