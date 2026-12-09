@@ -1,12 +1,12 @@
 
-/* Technologies section */
 .skill-inner {
   position: relative;
+  width: 100%;
+  min-width: 0;
   overflow: hidden;
   padding: 80px 0;
 }
 
-/* Section heading */
 .skill-inner .heading {
   margin-bottom: 50px;
 }
@@ -21,7 +21,6 @@
   color: #ff014f;
 }
 
-/* Marquee container */
 .marquee-container {
   position: relative;
   width: 100%;
@@ -33,13 +32,13 @@
   display: flex;
   width: max-content;
   animation: marquee-scroll 30s linear infinite;
+  will-change: transform;
 }
 
 .marquee-content:hover {
   animation-play-state: paused;
 }
 
-/* Technology cards */
 .skill-box {
   flex: 0 0 auto;
   min-width: 150px;
@@ -75,7 +74,6 @@
   text-align: center;
 }
 
-/* Technology icons */
 .skill-img {
   display: flex;
   position: relative;
@@ -86,48 +84,70 @@
   margin-bottom: 15px;
   border-radius: 50%;
   background: #f8f9fa;
+  flex-shrink: 0;
 }
 
 .skill-icon {
   width: 50px;
   height: 50px;
+  max-width: 100%;
   object-fit: contain;
 }
 
-/* Marquee animation */
 @keyframes marquee-scroll {
   from {
-    transform: translateX(0);
+    transform: translateX(-50%);
   }
 
   to {
-    transform: translateX(-50%);
+    transform: translateX(0);
   }
 }
 
-/* Edge gradient effects */
-.marquee-container::before,
 .marquee-container::after {
   content: "";
   position: absolute;
   top: 0;
+  right: 0;
   z-index: 2;
   width: 50px;
   height: 100%;
   pointer-events: none;
-}
-
-.marquee-container::before {
-  left: 0;
-  background: linear-gradient(90deg, #e9ecef 0%, transparent 100%);
-}
-
-.marquee-container::after {
-  right: 0;
   background: linear-gradient(270deg, #e9ecef 0%, transparent 100%);
 }
 
-/* Tablet */
+@media screen and (min-width: 1200px) and (max-width: 1440px) {
+  .skill-inner {
+    padding: 65px 0;
+  }
+
+  .skill-inner .heading {
+    margin-bottom: 40px;
+  }
+
+  .skill-inner .heading h2 {
+    font-size: 2.3rem;
+    margin-bottom: 16px;
+  }
+
+  .skill-box {
+    min-width: 135px;
+    margin: 0 12px;
+    padding: 0.9rem;
+  }
+
+  .skill-img {
+    width: 82px;
+    height: 82px;
+    margin-bottom: 12px;
+  }
+
+  .skill-icon {
+    width: 46px;
+    height: 46px;
+  }
+}
+
 @media screen and (max-width: 990px) {
   .skill-inner {
     padding: 60px 0;
@@ -153,7 +173,6 @@
   }
 }
 
-/* Mobile */
 @media screen and (max-width: 650px) {
   .skill-inner .heading h2 {
     font-size: 1.8rem;
@@ -178,12 +197,16 @@
   .skill-title h3 {
     font-size: 0.8rem;
   }
+
+  .marquee-container::after {
+    width: 25px;
+  }
 }
 
-/* Accessibility: respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .marquee-content {
     animation: none;
+    will-change: auto;
   }
 
   .skill-box {

@@ -23,7 +23,6 @@ import { useSelector } from "react-redux";
 import api from "../../api/axiosConfig";
 import ServerError from "../../components/error/ServerError";
 
-
 export const Register = () => {
   const dropdown = useSelector((state) => state.dropdowns.dropdown);
 
@@ -307,6 +306,7 @@ export const Register = () => {
   const validEmail = (email) => {
     handleEmail(email);
   };
+
   useEffect(() => {
     setRegisterData({});
   }, [save]);
@@ -344,8 +344,6 @@ export const Register = () => {
 
     if (registerData.yop === 2026) {
       offeredAs = "CSR Offered";
-      // offeredAs = "INTERNSHIP";
-      //offeredAs = "Non-CSR Offered";
     } else if (registerData.yop === 2028 || registerData.yop === 2027) {
       offeredAs = "Internship";
     } else {
@@ -391,15 +389,41 @@ export const Register = () => {
         }
       });
   };
+
   if (serverDown || serverError) {
     return <ServerError />;
   }
 
+  const popupContentStyle = {
+    width: "min(400px, calc(100vw - 32px))",
+    maxWidth: "100%",
+    padding: "clamp(18px, 3vw, 30px)",
+    borderRadius: "12px",
+    textAlign: "center",
+    backgroundColor: "#FFFFFF",
+    boxSizing: "border-box",
+  };
+
   return (
-    <Container maxWidth="lg" sx={{ py: 4 }}>
-      <Paper elevation={8} sx={{ borderRadius: 2, overflow: "hidden" }}>
+    <Container
+      maxWidth="xl"
+      sx={{
+        width: "100%",
+        boxSizing: "border-box",
+        py: { xs: 2, sm: 3, md: 3, lg: 3 },
+        px: { xs: 1.5, sm: 2, md: 3 },
+        overflowX: "hidden",
+      }}
+    >
+      <Paper
+        elevation={8}
+        sx={{
+          borderRadius: 2,
+          overflow: "hidden",
+          width: "100%",
+        }}
+      >
         <Grid container>
-          {/* Left Side - Java Enterprise Application Info */}
           <Grid
             item
             xs={12}
@@ -407,64 +431,169 @@ export const Register = () => {
             sx={{
               background: "linear-gradient(135deg, #ff5e14 0%, #ff014f 100%)",
               color: "white",
-              p: 4,
+              p: { xs: 2.5, sm: 3, md: 3, lg: 3.5 },
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
+              minWidth: 0,
             }}
           >
             <Typography
               variant="h4"
               component="h2"
-              sx={{ fontWeight: "bold", mb: 3 }}
+              sx={{
+                fontWeight: "bold",
+                mb: { xs: 2, md: 2.5 },
+                fontSize: {
+                  xs: "1.65rem",
+                  sm: "1.8rem",
+                  md: "1.75rem",
+                  lg: "2rem",
+                },
+                lineHeight: 1.25,
+                overflowWrap: "break-word",
+              }}
             >
-              Enterprise Application Expertise
+              IT Training & Internship Opportunities
             </Typography>
 
-            <Box sx={{ mb: 3, textAlign: "center" }}>
-              <img
+            <Box
+              sx={{
+                mb: { xs: 2, md: 2.5 },
+                textAlign: "center",
+                width: "100%",
+              }}
+            >
+              <Box
+                component="img"
                 src="https://raw.githubusercontent.com/x-workzdev/Xworkz-images/develop/Gallery/2.png"
                 alt="Java Enterprise Application"
-                style={{
+                sx={{
                   width: "100%",
+                  maxWidth: { xs: "100%", md: 420 },
+                  height: "auto",
+                  display: "block",
+                  mx: "auto",
                   borderRadius: "8px",
                   boxShadow: "0 4px 20px rgba(0,0,0,0.2)",
+                  objectFit: "contain",
                 }}
               />
             </Box>
 
-            <Typography variant="h6" sx={{ mb: 2, fontWeight: "medium" }}>
-              Master Java Enterprise Development
+            <Typography
+              variant="h6"
+              sx={{
+                mb: 1.5,
+                fontWeight: "medium",
+                fontSize: { xs: "1.05rem", md: "1.1rem" },
+              }}
+            >
+              Build Your Skills. Launch Your Career.
             </Typography>
 
-            <Box component="ul" sx={{ pl: 2, mb: 3 }}>
-              <Typography component="li" variant="body1" sx={{ mb: 1 }}>
-                Comprehensive training in Java EE technologies
+            <Box sx={{ mt: 2, mb: 2 }}>
+              <Typography
+                variant="h6"
+                sx={{ fontWeight: 700, mb: 1.5, fontSize: { xs: "1rem", md: "1.1rem" } }}
+              >
+                IT Training Programs
               </Typography>
-              <Typography component="li" variant="body1" sx={{ mb: 1 }}>
-                Hands-on experience with enterprise application development
+
+              <Box component="ul" sx={{ pl: 2, mb: 2 }}>
+                <Typography component="li" variant="body1" sx={{ mb: 1 }}>
+                  Python Full Stack Development
+                </Typography>
+                <Typography component="li" variant="body1" sx={{ mb: 1 }}>
+                  Java Full Stack Development
+                </Typography>
+                <Typography component="li" variant="body1" sx={{ mb: 1 }}>
+                  Web Development
+                </Typography>
+                <Typography component="li" variant="body1">
+                  Industry-Oriented Project Training
+                </Typography>
+              </Box>
+
+              <Typography
+                variant="h6"
+                sx={{ fontWeight: 700, mb: 1.5, mt: 2, fontSize: { xs: "1rem", md: "1.1rem" } }}
+              >
+                VTU-Approved Internship Programs – 2027
               </Typography>
-              <Typography component="li" variant="body1" sx={{ mb: 1 }}>
-                Industry-relevant projects and case studies
-              </Typography>
-              <Typography component="li" variant="body1">
-                Expert instructors with real-world experience
-              </Typography>
+
+              <Box component="ul" sx={{ pl: 2, mb: 2 }}>
+                <Typography component="li" variant="body1" sx={{ mb: 1 }}>
+                  Python Full Stack Development
+                </Typography>
+                <Typography component="li" variant="body1" sx={{ mb: 1 }}>
+                  Web Development Intern (React.js & Tailwind CSS)
+                </Typography>
+                <Typography component="li" variant="body1" sx={{ mb: 1 }}>
+                  Enterprise Java Full Stack Development
+                </Typography>
+                <Typography component="li" variant="body1" sx={{ mb: 1 }}>
+                  Frontend Web Development with React
+                </Typography>
+                <Typography component="li" variant="body1" sx={{ mb: 1 }}>
+                  Generative AI with Java
+                </Typography>
+                <Typography component="li" variant="body1">
+                  Software Intern (Full Stack Developer)
+                </Typography>
+              </Box>
             </Box>
 
             <Alert
               severity="info"
-              sx={{ backgroundColor: "rgba(255,255,255,0.2)", color: "white" }}
+              sx={{
+                backgroundColor: "rgba(255,255,255,0.2)",
+                color: "white",
+                "& .MuiAlert-message": {
+                  minWidth: 0,
+                },
+              }}
             >
               <Typography variant="body2">
-                CSR Internship Program open for students graduating in 2027.
+                X-WORKZ is listed as an approved company on the VTU
+                Internship Portal for 2027 internship opportunities.
+                Students can explore and apply through the official VTU portal.
               </Typography>
             </Alert>
+
+            <Button
+              component="a"
+              href="https://vtu.internyet.in/companies/x-workz"
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="contained"
+              fullWidth
+              sx={{
+                mt: 2,
+                py: 1.2,
+                color: "#ff014f",
+                backgroundColor: "#ffffff",
+                fontWeight: "bold",
+                "&:hover": {
+                  backgroundColor: "#f5f5f5",
+                },
+              }}
+            >
+              View All 6 Internship Programs
+            </Button>
           </Grid>
 
-          {/* Right Side - Registration Form */}
-          <Grid item xs={12} md={7} sx={{ p: 4 }}>
-            <Box sx={{ textAlign: "center", mb: 3 }}>
+          <Grid
+            item
+            xs={12}
+            md={7}
+            sx={{
+              p: { xs: 2.5, sm: 3, md: 3, lg: 3.5 },
+              minWidth: 0,
+              boxSizing: "border-box",
+            }}
+          >
+            <Box sx={{ textAlign: "center", mb: { xs: 2, md: 2.5 } }}>
               <Typography
                 variant="h4"
                 component="h1"
@@ -475,23 +604,35 @@ export const Register = () => {
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   mb: 1,
+                  fontSize: {
+                    xs: "1.8rem",
+                    sm: "2rem",
+                    md: "2rem",
+                    lg: "2.2rem",
+                  },
                 }}
               >
                 REGISTER HERE
               </Typography>
 
-              <Typography variant="body1" sx={{ color: "text.secondary" }}>
-                Join our Java Enterprise Application program
+              <Typography
+                variant="body1"
+                sx={{
+                  color: "text.secondary",
+                  fontSize: { xs: "0.9rem", md: "1rem" },
+                }}
+              >
+                Register for IT training programs and explore internship opportunities with X-WORKZ.
               </Typography>
             </Box>
 
             {save && (
-              <Alert severity="success" sx={{ mb: 3 }}>
+              <Alert severity="success" sx={{ mb: 2.5 }}>
                 {save} - Please check your email for further details
               </Alert>
             )}
 
-            <Grid container spacing={2}>
+            <Grid container spacing={{ xs: 1.5, md: 1.75, lg: 2 }}>
               <Grid item xs={12} sm={6}>
                 <TextField
                   fullWidth
@@ -685,16 +826,16 @@ export const Register = () => {
               </Grid>
             </Grid>
 
-            <Box sx={{ textAlign: "center", mt: 3 }}>
+            <Box sx={{ textAlign: "center", mt: 2.5 }}>
               <Button
                 onClick={handleSubmit}
                 disabled={isDiesabled}
                 variant="contained"
                 size="large"
                 sx={{
-                  px: 4,
+                  px: { xs: 3, sm: 4 },
                   py: 1,
-                  fontSize: "1.1rem",
+                  fontSize: { xs: "1rem", md: "1.05rem" },
                   background:
                     "linear-gradient(45deg, #ff5e14 30%, #ff014f 90%)",
                   boxShadow: "0 3px 5px 2px rgba(255, 105, 135, .3)",
@@ -712,29 +853,35 @@ export const Register = () => {
               </Button>
             </Box>
 
-            <Alert severity="info" sx={{ mt: 3 }}>
+            <Alert severity="info" sx={{ mt: 2.5 }}>
               <Typography variant="body2">
-                <strong>Note:</strong> The CSR Internship Program is open only
-                to 2027 YOP students. If your college is not listed, choose
-                "Others".
+                Explore IT training opportunities at X-WORKZ and discover
+                our VTU-approved internship programs for 2027.
+                Students interested in VTU internships can apply through
+                the official VTU portal.
+                If your college is not listed, choose "Others".
               </Typography>
             </Alert>
 
             <Box
               sx={{
                 mt: 2,
-                p: 2,
+                p: { xs: 1.5, sm: 2 },
                 backgroundColor: "#f5f5f5",
                 borderRadius: 1,
+                minWidth: 0,
               }}
             >
               <Typography
                 variant="body2"
-                sx={{ fontWeight: "bold", color: "#ff5e14" }}
+                sx={{ fontWeight: "bold", color: "#ff5e14", mb: 0.5 }}
               >
                 For queries, contact:
               </Typography>
-              <Typography variant="body2">
+              <Typography
+                variant="body2"
+                sx={{ overflowWrap: "anywhere", lineHeight: 1.6 }}
+              >
                 Kousalya: 9845658883 | Mamatha: 9886971480 | Bhumika Rathore:
                 9886971483
               </Typography>
@@ -748,13 +895,7 @@ export const Register = () => {
         onClose={() => setIsopen(false)}
         modal
         closeOnDocumentClick
-        contentStyle={{
-          width: "400px",
-          padding: "30px",
-          borderRadius: "12px",
-          textAlign: "center",
-          backgroundColor: "#FFFFFF",
-        }}
+        contentStyle={popupContentStyle}
       >
         <Box
           sx={{
@@ -766,7 +907,12 @@ export const Register = () => {
           <Checkmark size="5rem" color="#ff5e14" />
           <Typography
             variant="h5"
-            sx={{ mt: 2, color: "#ff5e14", fontWeight: "bold" }}
+            sx={{
+              mt: 2,
+              color: "#ff5e14",
+              fontWeight: "bold",
+              fontSize: { xs: "1.2rem", sm: "1.5rem" },
+            }}
           >
             Registration Successful!
           </Typography>
@@ -782,15 +928,10 @@ export const Register = () => {
         modal
         closeOnDocumentClick
         contentStyle={{
-          width: "400px",
-          padding: "25px",
-          borderRadius: "12px",
-          textAlign: "center",
-          backgroundColor: "#FFFFFF",
+          ...popupContentStyle,
           position: "relative",
         }}
       >
-        {/* Close Button */}
         <IconButton
           onClick={() => setExistingDataPopup(false)}
           sx={{
@@ -806,7 +947,12 @@ export const Register = () => {
         <Box>
           <Typography
             variant="h6"
-            sx={{ color: "#ff014f", mb: 2, fontWeight: "bold" }}
+            sx={{
+              color: "#ff014f",
+              mb: 2,
+              fontWeight: "bold",
+              pr: 3,
+            }}
           >
             {existingDataMessage}
           </Typography>

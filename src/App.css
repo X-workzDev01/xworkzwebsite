@@ -1,63 +1,92 @@
-/* App Container */
+
 .app-container {
   display: flex;
   flex-direction: column;
+  width: 100%;
   min-height: 100vh;
   position: relative;
 }
 
 .main-content {
-  flex: 1;
+  flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
 }
 
-/* Callback Button Styles */
 .callback-top-btn {
   position: fixed;
-  bottom: 10px;
-  right: 13px;
+  bottom: 16px;
+  right: 16px;
   z-index: 1000;
 }
 
 .callback-btn-top {
-  background-color: #ff5e14;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  padding: 12px 20px;
-  font-weight: 600;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-  transition: all 0.3s ease;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   width: 50px;
   height: 50px;
+  padding: 0;
   overflow: hidden;
+  background-color: #ff5e14;
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  font-weight: 600;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition:
+    width 0.3s ease,
+    padding 0.3s ease,
+    background-color 0.3s ease;
 }
 
-.callback-btn-top:hover {
-  width: auto;
-  padding: 12px 20px;
+.callback-btn-top:hover,
+.callback-btn-top:focus-visible {
+  width: 160px;
+  padding: 0 18px;
 }
 
 .callback-text {
-  white-space: nowrap;
   display: none;
+  white-space: nowrap;
 }
 
-.callback-btn-top:hover .callback-text {
+.callback-btn-top:hover .callback-text,
+.callback-btn-top:focus-visible .callback-text {
   display: inline;
+}
+
+.callback-btn-top:focus-visible {
+  outline: 2px solid #ff5e14;
+  outline-offset: 3px;
 }
 
 @media (max-width: 768px) {
   .callback-top-btn {
-    bottom: 8px;
-    right: 8px;
+    bottom: 12px;
+    right: 12px;
   }
-  
+
   .callback-btn-top {
-    width: 45px;
-    height: 45px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .callback-btn-top:hover,
+  .callback-btn-top:focus-visible {
+    width: 46px;
+    padding: 0;
+  }
+
+  .callback-text {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .callback-btn-top {
+    transition: none;
   }
 }

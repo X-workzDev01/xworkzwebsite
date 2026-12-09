@@ -27,12 +27,35 @@
   margin: 0 auto;
 }
 
+/* Adjusted to allow full width scrolling */
 .academic-partners-container {
   position: relative;
-  padding: 70px 0;
-  margin: 40px 0;
+  padding: 20px 0;
+  margin: 30px 0;
   overflow: hidden;
   width: 100%;
+}
+
+/* Reduced gradient width so logos don't disappear too early */
+.academic-partners-container::before,
+.academic-partners-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.academic-partners-container::before {
+  left: 0;
+  background: linear-gradient(to right, #f8f9fa 0%, transparent 100%);
+}
+
+.academic-partners-container::after {
+  right: 0;
+  background: linear-gradient(to left, #f8f9fa 0%, transparent 100%);
 }
 
 .marquee-fullwidth {
@@ -44,51 +67,52 @@
 .marquee-content-fullwidth {
   display: flex;
   align-items: center;
-  animation: marquee-fullwidth 20s linear infinite; /* Changed from 40s to 20s for 2x speed */
+  width: max-content;
+  flex-shrink: 0;
+  animation: marquee-fullwidth-right 40s linear infinite;
   will-change: transform;
-  height: 200px;
 }
 
 .marquee-fullwidth:hover .marquee-content-fullwidth {
   animation-play-state: paused;
 }
 
+/* Removed fixed widths to let logos sit closer together uniformly */
 .partner-item {
   flex: 0 0 auto;
-  margin: 0 30px; /* Reduced margin for faster appearance */
-  transition: all 0.3s ease;
+  padding: 0 40px;
   display: flex;
   align-items: center;
-  height: 180px;
+  justify-content: center;
+  transition: all 0.3s ease;
 }
 
 .partner-link {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 180px;
-  width: 200px; /* Slightly reduced width */
-  padding: 20px;
+  text-decoration: none;
 }
 
+/* Increased logo height so they are clearly visible */
 .partner-logo {
-  max-width: 150%;
-  max-height: 200%;
+  display: block;
+  height: 70px;
   width: auto;
-  height: auto;
+  max-width: 180px;
   object-fit: contain;
+  object-position: center;
   transition: all 0.3s ease;
-  opacity: 0.8;
-  filter: grayscale(0%);
+  opacity: 0.85;
 }
 
 .partner-link:hover .partner-logo {
   opacity: 1;
-  transform: scale(1.1);
+  transform: scale(1.05);
 }
 
 .partner-name {
-  display: none;
+  display: none !important;
 }
 
 .academic-partners-footer {
@@ -160,29 +184,22 @@
   transform: translateY(-2px);
 }
 
-@keyframes marquee-fullwidth {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+@keyframes marquee-fullwidth-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
 }
 
-/* Faster animation for mobile */
+/* Responsive Design */
 @media (max-width: 1200px) {
   .partner-item {
-    margin: 0 25px;
+    padding: 0 30px;
   }
-  
-  .partner-link {
-    height: 160px;
-    width: 180px;
+  .partner-logo {
+    height: 60px;
   }
-  
-  .marquee-content-fullwidth {
-    height: 180px;
-    animation-duration: 18s; /* Faster on smaller screens */
+  .academic-partners-container::before,
+  .academic-partners-container::after {
+    width: 50px;
   }
 }
 
@@ -190,51 +207,36 @@
   .academic-partners-section {
     padding: 60px 0;
   }
-  
   .academic-partners-section .heading h2 {
     font-size: 2.2rem;
   }
-  
   .partner-item {
-    margin: 0 20px;
-    height: 140px;
+    padding: 0 25px;
   }
-  
-  .partner-link {
-    height: 140px;
-    width: 150px;
-  }
-  
-  .marquee-content-fullwidth {
-    height: 160px;
-    animation-duration: 15s; /* Even faster */
+  .partner-logo {
+    height: 55px;
   }
 }
 
 @media (max-width: 768px) {
   .academic-partners-container {
-    margin: 30px 0;
-    padding: 50px 0;
+    margin: 20px 0;
   }
-  
   .marquee-content-fullwidth {
-    animation-duration: 12s; /* Much faster on mobile */
-    height: 140px;
+    animation-duration: 25s;
   }
-  
-  .partner-item {
-    margin: 0 15px;
-    height: 120px;
-  }
-  
-  .partner-link {
-    height: 120px;
-    width: 130px;
-    padding: 15px;
-  }
-  
   .academic-partners-section .heading h2 {
     font-size: 2rem;
+  }
+  .partner-item {
+    padding: 0 20px;
+  }
+  .partner-logo {
+    height: 50px;
+  }
+  .academic-partners-container::before,
+  .academic-partners-container::after {
+    width: 40px;
   }
 }
 
@@ -242,47 +244,24 @@
   .academic-partners-section {
     padding: 50px 0;
   }
-  
   .academic-partners-section .heading h2 {
     font-size: 1.8rem;
   }
-  
   .academic-partners-section .heading p {
     font-size: 1rem;
   }
-  
   .partner-item {
-    margin: 0 12px;
-    height: 100px;
+    padding: 0 15px;
   }
-  
-  .partner-link {
-    height: 100px;
-    width: 110px;
-    padding: 12px;
+  .partner-logo {
+    height: 40px;
   }
-  
   .marquee-content-fullwidth {
-    height: 120px;
-    animation-duration: 10s; /* Fastest on mobile */
+    animation-duration: 20s;
   }
-}
-
-@media (max-width: 400px) {
-  .partner-item {
-    margin: 0 10px;
-    height: 90px;
-  }
-  
-  .partner-link {
-    height: 90px;
-    width: 100px;
-    padding: 10px;
-  }
-  
-  .marquee-content-fullwidth {
-    height: 110px;
-    animation-duration: 8s; /* Ultra fast on small mobile */
+  .academic-partners-container::before,
+  .academic-partners-container::after {
+    width: 30px;
   }
 }
 
@@ -291,17 +270,39 @@
     animation: none;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 30px;
-    height: auto;
+    gap: 20px;
+    width: 100%;
   }
-  
   .partner-item {
-    margin: 15px;
-    height: auto;
+    padding: 10px;
   }
-  
   .spinner {
     animation: none;
     border-top: 4px solid #f3f3f3;
+  }
+}
+
+
+/* Laptop screen optimization */
+@media (min-width: 1201px) and (max-width: 1600px) {
+  .partner-item {
+    padding: 0 35px;
+  }
+
+  .partner-logo {
+    height: 65px;
+    max-width: 170px;
+  }
+}
+
+/* Larger laptop and desktop screens */
+@media (min-width: 1601px) {
+  .partner-item {
+    padding: 0 40px;
+  }
+
+  .partner-logo {
+    height: 70px;
+    max-width: 180px;
   }
 }

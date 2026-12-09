@@ -22,7 +22,7 @@ const Home = (props) => {
       <section className="hero" id="home">
         <div className="container">
           <div className="row justify-content-center align-items-center">
-            <div className="col-12 col-lg-6 order-lg-1 order-2">
+            <div className="col-12 col-lg-6 order-lg-1 order-2 left">        
               <h1>
                 We Are
                 <span>

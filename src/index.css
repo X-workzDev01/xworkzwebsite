@@ -1,19 +1,20 @@
 
-/* Global box-sizing */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* Base page structure */
-html,
-body,
-#root {
+html {
+  width: 100%;
   min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
   margin: 0;
   font-family:
     -apple-system,
@@ -31,7 +32,23 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Code elements */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
 code {
   font-family:
     source-code-pro,
@@ -40,4 +57,10 @@ code {
     Consolas,
     "Courier New",
     monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

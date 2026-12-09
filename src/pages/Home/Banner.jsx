@@ -27,15 +27,7 @@ const Banner = () => {
             padding: "0 40px",
           }}
         >
-          <i className="fas fa-briefcase" style={{ marginRight: "8px" }}></i>
-          Kickstart your career with our CSR Internship 2027! Exclusively for
-          upcoming 2027 graduates from any stream. Registration for Offline
-          Classes — HURRY UP! •
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-          <i className="fas fa-rocket" style={{ marginRight: "8px" }}></i>
-          Free Java Full Stack Class for One Week! Open for graduates from any
-          stream. Registration open for Offline Classes — HURRY UP! •
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          VTU-Approved Internship Programs for 2027 at X-WORKZ | X-WORKZ Authorized to Offer Internship Programs Under VTU | Python Full Stack Development | Enterprise Java Full Stack Development | React.js & Web Development | Generative AI with Java | Apply Now for 2027 Internship Programs Through the VTU Portal | Build Your Future with X-WORKZ
         </span>
       </Marquee>
     </div>

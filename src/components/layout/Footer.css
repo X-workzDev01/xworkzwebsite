@@ -1,16 +1,29 @@
+
 .footer-section {
+  width: 100%;
   background: #000;
   color: #fff;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+
+.footer-section * {
+  box-sizing: border-box;
 }
 
 .footer-content {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
-  gap: 18vh;
-  padding: 40px 0;
+  column-gap: 35px;
+  row-gap: 35px;
+  padding: 45px 20px;
+}
+
+.footer-widget {
+  flex: 1 1 250px;
+  min-width: 0;
 }
 
 .footer-logo {
@@ -20,7 +33,9 @@
 }
 
 .footer-logo img {
+  display: block;
   width: 200px;
+  max-width: 100%;
   height: auto;
   transition: transform 0.3s ease;
 }
@@ -30,16 +45,15 @@
 }
 
 .footer-widget-heading h3 {
+  display: inline-block;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #ff5e14;
   color: #fff;
   font-size: 20px;
   font-weight: 600;
-  margin-bottom: 15px;
-  border-bottom: 2px solid #ff5e14;
-  display: inline-block;
-  padding-bottom: 5px;
 }
 
-/* Fix for Follow Us section */
 .follow-us-section {
   display: flex;
   flex-direction: column;
@@ -49,14 +63,15 @@
 
 .follow-us-section .footer-widget-heading {
   width: 100%;
-  text-align: center;
   margin-bottom: 15px;
+  text-align: center;
 }
 
 .footer-social-icon {
   display: flex;
-  gap: 12px;
   justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .footer-social-icon a {
@@ -67,31 +82,40 @@
   height: 38px;
   border-radius: 50%;
   background: #333;
-  transition: all 0.3s ease;
   text-decoration: none;
+  transition: transform 0.3s ease, background 0.3s ease;
 }
 
 .footer-social-icon i {
-  height: 40px;
-  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #fff;
   text-align: center;
-  line-height: 40px;
-  border-radius: 50%;
-  transition: all 0.3s ease;
 }
 
 .footer-social-icon a:hover {
   transform: translateY(-3px);
 }
 
-.facebook-bg:hover { background: #3B5998; }
-.twitter-bg:hover { background: #55ACEE; }
+.facebook-bg:hover {
+  background: #3b5998;
+}
+
+.twitter-bg:hover {
+  background: #55acee;
+}
+
 .instagram-bg:hover {
   background: radial-gradient(circle at 33% 100%, #fed373 4%, #f15245 30%, #d92e7f 62%, #9b36b7 85%, #515ecf);
 }
-.linkedin-bg:hover { background: #0072b1; }
 
-/* Rest of your CSS remains the same */
+.linkedin-bg:hover {
+  background: #0072b1;
+}
+
 .contact-info {
   margin-top: 15px;
 }
@@ -99,45 +123,68 @@
 .contact-item {
   display: flex;
   align-items: flex-start;
+  gap: 12px;
   margin-bottom: 15px;
 }
 
 .contact-item i {
-  color: #ff5e14;
-  margin-right: 12px;
-  font-size: 18px;
+  flex-shrink: 0;
   min-width: 20px;
+  margin-top: 3px;
+  color: #ff5e14;
+  font-size: 18px;
 }
 
 .contact-item p {
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .subscribe-form {
+  width: 100%;
   margin-bottom: 20px;
 }
 
 .subscribe-form form {
   display: flex;
+  width: 100%;
 }
 
 .rounded-input {
   flex: 1;
+  min-width: 0;
   padding: 12px 15px;
-  background: #2E2E2E;
   border: 1px solid #444;
-  color: #fff;
   border-radius: 30px 0 0 30px;
   outline: none;
+  background: #2e2e2e;
+  color: #fff;
+}
+
+.rounded-input:focus {
+  border-color: #ff5e14;
+}
+
+.rounded-input::placeholder {
+  color: #bbb;
 }
 
 .rounded-button {
-  background: #ff5e14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 55px;
+  padding: 0 18px;
   border: 1px solid #ff5e14;
   border-radius: 0 30px 30px 0;
-  padding: 0 18px;
+  background: #ff5e14;
   cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.rounded-button:hover {
+  background: #e94d05;
 }
 
 .rounded-button i {
@@ -147,56 +194,146 @@
 
 .subscription-success {
   margin-top: 8px;
-  color: #4CAF50;
+  color: #4caf50;
   font-size: 14px;
   text-align: center;
 }
 
 .copyright-area {
-  background: #000;
-  padding: 15px 0;
+  padding: 15px 20px;
   border-top: 1px solid #333;
+  background: #000;
 }
 
 .copyright-area p {
   margin: 0;
-  font-size: 14px;
   color: #fff;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-/* Responsive */
+@media (min-width: 1441px) {
+  .footer-content {
+    column-gap: 45px;
+    padding: 50px 25px;
+  }
+
+  .footer-widget {
+    flex: 1 1 280px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1440px) {
+  .footer-content {
+    column-gap: 24px;
+    row-gap: 30px;
+    padding: 45px 20px;
+  }
+
+  .footer-widget {
+    flex: 1 1 220px;
+  }
+
+  .footer-logo img {
+    width: 180px;
+  }
+
+  .footer-widget-heading h3 {
+    font-size: 18px;
+  }
+
+  .contact-item {
+    gap: 9px;
+    font-size: 14px;
+  }
+
+  .footer-social-icon {
+    gap: 9px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+  .footer-content {
+    column-gap: 25px;
+    row-gap: 30px;
+    padding: 40px 15px;
+  }
+
+  .footer-widget {
+    flex: 1 1 220px;
+  }
+
+  .footer-logo img {
+    width: 175px;
+  }
+}
+
 @media (max-width: 768px) {
   .footer-content {
     flex-direction: column;
     align-items: center;
+    gap: 30px;
+    padding: 40px 20px;
     text-align: center;
   }
-  
+
   .footer-widget {
     width: 100%;
+    max-width: 450px;
     text-align: center;
   }
-  
-  .subscribe-form form {
-    flex-direction: column;
-  }
-  
-  .rounded-input {
-    border-radius: 30px;
-    margin-bottom: 10px;
-  }
-  
-  .rounded-button {
-    border-radius: 30px;
-    width: 100%;
-  }
-  
+
   .contact-item {
     justify-content: center;
+    text-align: left;
+  }
+
+  .subscribe-form form {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .rounded-input {
+    width: 100%;
+    min-height: 45px;
+    border-radius: 30px;
+  }
+
+  .rounded-button {
+    width: 100%;
+    min-height: 45px;
+    border-radius: 30px;
   }
 }
 
-.footer-widget {
-  flex: 1;
-  min-width: 250px;
+@media (max-width: 480px) {
+  .footer-content {
+    padding: 35px 15px;
+  }
+
+  .footer-logo img {
+    width: 170px;
+  }
+
+  .footer-widget-heading h3 {
+    font-size: 18px;
+  }
+
+  .contact-item {
+    font-size: 14px;
+  }
+
+  .copyright-area p {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-section *,
+  .footer-section *::before,
+  .footer-section *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

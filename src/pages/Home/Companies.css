@@ -16,7 +16,7 @@
 }
 
 .companies-section .heading h2 span {
-    color: #ff014f;
+  color: #ff014f;
 }
 
 .companies-section .heading p {
@@ -29,12 +29,30 @@
 
 .companies-container {
   position: relative;
-  padding: 40px 0;
+  padding: 20px 0;
   margin: 30px 0;
-  background: white;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   overflow: hidden;
+}
+
+.companies-container::before,
+.companies-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.companies-container::before {
+  left: 0;
+  background: linear-gradient(to right, #ffffff 0%, transparent 100%);
+}
+
+.companies-container::after {
+  right: 0;
+  background: linear-gradient(to left, #ffffff 0%, transparent 100%);
 }
 
 .marquee {
@@ -45,7 +63,10 @@
 
 .marquee-content {
   display: flex;
-  animation: marquee 40s linear infinite;
+  align-items: center;
+  width: max-content;
+  flex-shrink: 0;
+  animation: marquee-right 40s linear infinite;
   will-change: transform;
 }
 
@@ -55,56 +76,41 @@
 
 .company-item {
   flex: 0 0 auto;
-  margin: 0 25px;
-  transition: all 0.3s ease;
-  min-width: 120px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .company-link {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-decoration: none;
-  color: inherit;
   transition: all 0.3s ease;
-  padding: 15px;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 .company-link:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 .company-logo {
-  width: 80px;
-  height: 80px;
+  display: block;
+  height: 60px;
+  width: auto;
+  max-width: 160px;
   object-fit: contain;
-  margin-bottom: 12px;
   transition: all 0.3s ease;
-  /* Removed grayscale filter */
   opacity: 0.8;
 }
 
 .company-link:hover .company-logo {
-  /* Removed grayscale filter removal */
   opacity: 1;
   transform: scale(1.05);
 }
 
 .company-name {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #1e2125;
-  text-align: center;
-  margin-top: 8px;
-  opacity: 0.9;
-}
-
-.company-link:hover .company-name {
-  color: #ff6b35;
+  display: none !important;
 }
 
 .companies-footer {
@@ -159,25 +165,25 @@
   transform: translateY(-2px);
 }
 
-@keyframes marquee {
+@keyframes marquee-right {
   0% {
-    transform: translateX(0);
+    transform: translateX(-50%);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translateX(0);
   }
 }
 
-/* Responsive Design */
 @media (max-width: 1200px) {
   .company-item {
-    margin: 0 20px;
-    min-width: 110px;
+    padding: 0 30px;
   }
-  
   .company-logo {
-    width: 70px;
-    height: 70px;
+    height: 55px;
+  }
+  .companies-container::before,
+  .companies-container::after {
+    width: 80px;
   }
 }
 
@@ -185,52 +191,36 @@
   .companies-section {
     padding: 60px 0;
   }
-  
   .companies-section .heading h2 {
     font-size: 2.2rem;
   }
-  
   .company-item {
-    margin: 0 15px;
-    min-width: 100px;
+    padding: 0 25px;
   }
-  
   .company-logo {
-    width: 60px;
-    height: 60px;
-  }
-  
-  .company-name {
-    font-size: 0.8rem;
+    height: 50px;
   }
 }
 
 @media (max-width: 768px) {
   .companies-container {
     margin: 20px 0;
-    border-radius: 15px;
   }
-  
   .marquee-content {
     animation-duration: 25s;
   }
-  
-  .company-item {
-    margin: 0 12px;
-    min-width: 90px;
-  }
-  
-  .company-logo {
-    width: 50px;
-    height: 50px;
-  }
-  
-  .company-link {
-    padding: 10px;
-  }
-  
   .companies-section .heading h2 {
     font-size: 2rem;
+  }
+  .company-item {
+    padding: 0 20px;
+  }
+  .company-logo {
+    height: 45px;
+  }
+  .companies-container::before,
+  .companies-container::after {
+    width: 50px;
   }
 }
 
@@ -238,31 +228,24 @@
   .companies-section {
     padding: 50px 0;
   }
-  
   .companies-section .heading h2 {
     font-size: 1.8rem;
   }
-  
   .companies-section .heading p {
     font-size: 1rem;
   }
-  
   .company-item {
-    margin: 0 10px;
-    min-width: 80px;
+    padding: 0 15px;
   }
-  
   .company-logo {
-    width: 45px;
-    height: 45px;
+    height: 40px;
   }
-  
-  .company-name {
-    font-size: 0.75rem;
-  }
-  
   .marquee-content {
     animation-duration: 20s;
+  }
+  .companies-container::before,
+  .companies-container::after {
+    width: 30px;
   }
 }
 
@@ -271,10 +254,10 @@
     animation: none;
     justify-content: center;
     flex-wrap: wrap;
+    width: 100%;
     gap: 20px;
   }
-  
   .company-item {
-    margin: 10px;
+    padding: 10px;
   }
 }

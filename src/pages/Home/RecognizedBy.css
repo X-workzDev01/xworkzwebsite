@@ -1,6 +1,9 @@
 .recognized-by {
   padding: 80px 0;
   background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .recognized-by .heading {
@@ -22,204 +25,227 @@
   color: #878e99;
 }
 
-.certificate-card, .msme-card, .internship-card {
-  background: white;
+/* Shared card styles */
+.recognized-by .certificate-card,
+.recognized-by .msme-card,
+.recognized-by .internship-card {
+  height: 100%;
+  min-width: 0;
+  background: #ffffff;
   border-radius: 15px;
   overflow: hidden;
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
-  height: 100%;
 }
 
-.certificate-card:hover, .msme-card:hover, .internship-card:hover {
+.recognized-by .certificate-card:hover,
+.recognized-by .msme-card:hover,
+.recognized-by .internship-card:hover {
   transform: translateY(-10px);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
-.certificate-image {
-  padding: 25px;
-  background: #f8f9fa;
+/* Image Containers */
+.recognized-by .certificate-image,
+.recognized-by .msme-logo {
+  padding: 30px 25px 10px 25px;
+  background: transparent;
   display: flex;
   justify-content: center;
   align-items: center;
-  border-bottom: 1px solid #e9ecef;
-  flex-grow: 1;
-  min-height: 300px;
+  height: 250px;
+  flex-shrink: 0;
 }
 
-.certificate-image img {
-  max-height: 250px;
+.recognized-by .certificate-image img,
+.recognized-by .msme-logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
   width: auto;
-  border: 1px solid #dee2e6;
+  height: auto;
   border-radius: 5px;
   object-fit: contain;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); 
+  background: #ffffff;
 }
 
-.certificate-content {
-  padding: 25px;
+/* MSME logo specific */
+.recognized-by .msme-logo img {
+  border: none;
+  box-shadow: none; 
+  background: transparent;
 }
 
-.certificate-content h4 {
+/* Content layout */
+.recognized-by .certificate-content,
+.recognized-by .msme-content {
+  padding: 20px 25px 25px 25px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.recognized-by .certificate-content h4,
+.recognized-by .msme-content h4 {
   color: #1e2125;
   font-weight: 600;
   margin-bottom: 15px;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
 }
 
-.certificate-content p {
+.recognized-by .certificate-content p,
+.recognized-by .msme-content p {
   color: #6c757d;
   margin-bottom: 5px;
   font-size: 1rem;
 }
 
-.certificate-details {
+.recognized-by .certificate-details,
+.recognized-by .msme-details {
   margin-top: 15px;
   padding-top: 15px;
   border-top: 1px dashed #dee2e6;
 }
 
-.certificate-details p {
+.recognized-by .certificate-details p {
   font-size: 0.95rem;
-  margin-bottom: 5px;
+  margin-bottom: 8px;
   color: #495057;
   position: relative;
   padding-left: 20px;
+  text-align: left;
 }
 
-.certificate-details p:before {
+.recognized-by .certificate-details p::before {
   content: "✓";
-  color: #28a745;
+  color: #ff014f;
   position: absolute;
   left: 0;
   font-weight: bold;
 }
 
-.msme-card {
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.msme-logo {
-  margin-bottom: 20px;
-}
-
-.msme-logo img {
-  max-height: 100px;
-  width: auto;
-  margin-bottom: 15px;
-}
-
-.msme-content h4 {
-  color: #1e2125;
-  font-weight: 600;
-  margin-bottom: 10px;
-  font-size: 1.4rem;
-}
-
-.msme-content p {
-  color: #6c757d;
-  margin-bottom: 5px;
-  font-size: 1rem;
-}
-
-.msme-details {
-  margin-top: 15px;
-  padding-top: 15px;
-  border-top: 1px dashed #dee2e6;
-}
-
-.msme-details p {
+.recognized-by .msme-details p {
   font-size: 0.9rem;
   margin-bottom: 3px;
   color: #495057;
 }
 
-.msme-description {
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  padding: 20px;
-  border-radius: 10px;
-  border-left: 4px solid #ff014f;
-  margin-top: 20px;
+/* Removed the grey background box here */
+.recognized-by .msme-description {
+  background: transparent; 
+  padding: 0;
+  border-left: none;
+  margin-top: 15px;
 }
 
-.msme-description p {
-  font-size: 0.95rem;
-  line-height: 1.6;
+.recognized-by .msme-description p {
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: #495057;
   margin-bottom: 0;
+  font-style: italic;
 }
 
-/* Internship card specific styles */
-.internship-card {
-  border: 2px solid #e3f2fd;
+/* Laptop screens */
+@media (min-width: 1201px) and (max-width: 1600px) {
+  .recognized-by {
+    padding: 65px 0;
+  }
+  .recognized-by .heading {
+    margin-bottom: 40px;
+  }
+  .recognized-by .certificate-image,
+  .recognized-by .msme-logo {
+    height: 220px;
+    padding: 25px 20px 10px 20px;
+  }
+  .recognized-by .certificate-image img,
+  .recognized-by .msme-logo img {
+    max-height: 190px;
+  }
+  .recognized-by .certificate-content,
+  .recognized-by .msme-content {
+    padding: 15px 20px 20px 20px;
+  }
 }
 
-/* Responsive styles */
+/* Tablet and smaller desktop */
 @media (max-width: 992px) {
-  .certificate-image img {
-    max-height: 220px;
+  .recognized-by .certificate-image,
+  .recognized-by .msme-logo {
+    height: 200px;
   }
-  
-  .certificate-content h4, .msme-content h4 {
-    font-size: 1.3rem;
+  .recognized-by .certificate-image img,
+  .recognized-by .msme-logo img {
+    max-height: 170px;
+  }
+  .recognized-by .certificate-content h4,
+  .recognized-by .msme-content h4 {
+    font-size: 1.2rem;
   }
 }
 
+/* Tablet */
 @media (max-width: 768px) {
   .recognized-by {
     padding: 60px 0;
   }
-  
   .recognized-by .heading h2 {
     font-size: 2rem;
   }
-  
-  .certificate-image {
-    padding: 20px;
-    min-height: 250px;
+  .recognized-by .certificate-image,
+  .recognized-by .msme-logo {
+    height: 190px;
+    padding: 20px 15px 10px 15px;
   }
-  
-  .certificate-image img {
-    max-height: 200px;
-  }
-  
-  .certificate-content, .msme-card {
-    padding: 20px;
-  }
-  
-  .msme-logo img {
-    max-height: 80px;
+  .recognized-by .certificate-image img,
+  .recognized-by .msme-logo img {
+    max-height: 160px;
   }
 }
 
+/* Mobile */
 @media (max-width: 576px) {
-  .certificate-content h4, .msme-content h4 {
-    font-size: 1.2rem;
+  .recognized-by {
+    padding: 50px 0;
   }
-  
-  .certificate-image {
+  .recognized-by .heading h2 {
+    font-size: 1.8rem;
+  }
+  .recognized-by .heading p {
+    font-size: 1rem;
+  }
+  .recognized-by .certificate-content h4,
+  .recognized-by .msme-content h4 {
+    font-size: 1.1rem;
+  }
+  .recognized-by .certificate-image,
+  .recognized-by .msme-logo {
+    height: 170px;
+  }
+  .recognized-by .certificate-image img,
+  .recognized-by .msme-logo img {
+    max-height: 140px;
+  }
+  .recognized-by .certificate-content,
+  .recognized-by .msme-content {
     padding: 15px;
-    min-height: 200px;
   }
-  
-  .certificate-image img {
-    max-height: 160px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .recognized-by .certificate-card,
+  .recognized-by .msme-card,
+  .recognized-by .internship-card {
+    transition: none;
   }
-  
-  .certificate-content, .msme-card {
-    padding: 15px;
-  }
-  
-  .msme-logo img {
-    max-height: 70px;
-  }
-  
-  .msme-description {
-    padding: 15px;
+  .recognized-by .certificate-card:hover,
+  .recognized-by .msme-card:hover,
+  .recognized-by .internship-card:hover {
+    transform: none;
   }
 }

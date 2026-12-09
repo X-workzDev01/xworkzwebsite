@@ -57,11 +57,10 @@ export const Feedback = () => {
     dispatch(fetchBatchName());
   }, [dispatch]);
 
-  // Update trainer name when course is selected
   useEffect(() => {
     if (feedback.course && courseName.length > 0) {
       const selectedCourse = courseName.find(
-        (c) => c.subCourseName === feedback.course,
+        (c) => c.subCourseName === feedback.course
       );
       if (selectedCourse) {
         setFeedback((prev) => ({
@@ -128,7 +127,6 @@ export const Feedback = () => {
         setServerDown(true);
       } else {
         setEmailError(error.response?.data?.message || "Verification failed");
-
         setEmailVerified(false);
       }
     } finally {
@@ -154,7 +152,6 @@ export const Feedback = () => {
     setStudentData(null);
   };
 
-  // Function to get client IP address
   const getClientIP = async () => {
     try {
       const response = await axios.get("https://api.ipify.org?format=json");
@@ -172,15 +169,13 @@ export const Feedback = () => {
       const clientIP = await getClientIP();
       const currentDate = new Date().toISOString();
 
-      // 🎯 FIX: Get the selected course object to extract IDs
       let selectedCourse = null;
       if (feedbackType === "regular" && feedback.course) {
         selectedCourse = courseName.find(
-          (c) => c.subCourseName === feedback.course,
+          (c) => c.subCourseName === feedback.course
         );
       }
 
-      // Prepare base data for both feedback types
       let submitData = {
         feedbackType:
           feedbackType === "regular"
@@ -188,18 +183,12 @@ export const Feedback = () => {
             : "WorkshopFeedback",
         systemIpAddress: clientIP,
         feedbackSubmitDate: currentDate,
-
-        // Common fields
         email: feedback.email || "NA",
-
-        // 🎯 FIXED: Correct ID mapping for Regular Class
         batchId:
           feedbackType === "regular" ? selectedCourse?.batchId || "NA" : "NA",
         courseId:
           feedbackType === "regular" ? selectedCourse?.id || "NA" : "NA",
         trainerName: feedbackType === "regular" ? feedback.trainerName : "NA",
-
-        // Workshop specific fields
         fullName:
           feedbackType === "workshop"
             ? `${feedback.firstName} ${feedback.lastName}`.trim()
@@ -208,9 +197,7 @@ export const Feedback = () => {
         collegeName: feedbackType === "workshop" ? feedback.college : "NA",
       };
 
-      // Question mapping
       if (feedbackType === "regular") {
-        // Regular Class - 10 questions mapped to question1-question10
         submitData = {
           ...submitData,
           question1: formData.overallExperience?.toString() || "NA",
@@ -225,7 +212,6 @@ export const Feedback = () => {
           question10: formData.improvements || "NA",
         };
       } else {
-        // Workshop - 9 questions mapped to question1-question9, question10 as 'NA'
         submitData = {
           ...submitData,
           question1: formData.overallExperience?.toString() || "NA",
@@ -254,7 +240,6 @@ export const Feedback = () => {
         confirmButtonText: "OK",
       });
 
-      // Reset form
       setFeedbackType(null);
       setFeedback({
         type: null,
@@ -299,15 +284,53 @@ export const Feedback = () => {
   }
 
   return (
-    <Container maxWidth="lg" sx={{ py: 4 }}>
-      <Paper elevation={8} sx={{ borderRadius: 3, overflow: "hidden" }}>
-        <Box sx={{ p: 4 }}>
-          <Box sx={{ textAlign: "center", mb: 4 }}>
+    <Container
+      maxWidth="lg"
+      sx={{
+        width: "100%",
+        minWidth: 0,
+        py: { xs: 2, sm: 3, md: 3, lg: 3 },
+        px: { xs: 1.5, sm: 2, md: 3 },
+        "@media (min-width: 1200px) and (max-width: 1600px)": {
+          maxWidth: "1140px",
+          py: 2.5,
+        },
+      }}
+    >
+      <Paper
+        elevation={8}
+        sx={{
+          width: "100%",
+          minWidth: 0,
+          borderRadius: { xs: 2, md: 3 },
+          overflow: "hidden",
+        }}
+      >
+        <Box
+          sx={{
+            p: { xs: 2, sm: 3, md: 4 },
+            "@media (min-width: 1200px) and (max-width: 1600px)": {
+              p: 3,
+            },
+          }}
+        >
+          <Box
+            sx={{
+              textAlign: "center",
+              mb: { xs: 3, md: 4 },
+            }}
+          >
             <Typography
               variant="h4"
               component="h1"
               sx={{
                 fontWeight: "bold",
+                fontSize: {
+                  xs: "1.8rem",
+                  sm: "2rem",
+                  md: "2.125rem",
+                  lg: "2.125rem",
+                },
                 background: "linear-gradient(45deg, #ff5e14 30%, #ff014f 90%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
@@ -316,17 +339,25 @@ export const Feedback = () => {
             >
               FEEDBACK FORM
             </Typography>
-            <Typography variant="body1" sx={{ color: "text.secondary" }}>
+            <Typography
+              variant="body1"
+              sx={{
+                color: "text.secondary",
+                fontSize: { xs: "0.9rem", sm: "1rem" },
+              }}
+            >
               Help us improve our training programs
             </Typography>
           </Box>
 
-          {/* Feedback Type Selection */}
           {!feedbackType && (
             <Box
               sx={{
-                mb: 4,
-                p: 4,
+                mb: { xs: 2.5, md: 4 },
+                p: { xs: 2, sm: 3, md: 4 },
+                "@media (min-width: 1200px) and (max-width: 1600px)": {
+                  p: 3,
+                },
                 border: "1px solid #e0e0e0",
                 borderRadius: 2,
                 boxShadow: 3,
@@ -336,7 +367,12 @@ export const Feedback = () => {
               <Typography
                 variant="h5"
                 gutterBottom
-                sx={{ fontWeight: "bold", textAlign: "center", mb: 3 }}
+                sx={{
+                  fontWeight: "bold",
+                  textAlign: "center",
+                  mb: 3,
+                  fontSize: { xs: "1.15rem", sm: "1.35rem", md: "1.5rem" },
+                }}
               >
                 Select Feedback Type *
               </Typography>
@@ -344,45 +380,74 @@ export const Feedback = () => {
                 row
                 value={feedbackType}
                 onChange={(e) => handleFeedbackTypeChange(e.target.value)}
-                sx={{ gap: 4, justifyContent: "center", mt: 3 }}
+                sx={{
+                  gap: { xs: 1, sm: 3, md: 4 },
+                  justifyContent: "center",
+                  alignItems: "center",
+                  mt: 2,
+                  flexWrap: "wrap",
+                }}
               >
                 <FormControlLabel
                   value="regular"
                   control={<Radio color="primary" />}
                   label="Regular Class Feedback"
+                  sx={{ mx: { xs: 0, sm: 1 } }}
                 />
                 <FormControlLabel
                   value="workshop"
                   control={<Radio color="primary" />}
                   label="Workshop Feedback"
+                  sx={{ mx: { xs: 0, sm: 1 } }}
                 />
               </RadioGroup>
             </Box>
           )}
 
-          {/* Regular Class Feedback - Email Verification */}
           {feedbackType === "regular" && !emailVerified && (
             <Box
               sx={{
-                mb: 4,
-                p: 4,
+                mb: { xs: 2.5, md: 4 },
+                p: { xs: 2, sm: 3, md: 4 },
+                "@media (min-width: 1200px) and (max-width: 1600px)": {
+                  p: 3,
+                },
                 border: "1px solid #e0e0e0",
                 borderRadius: 2,
                 boxShadow: 3,
                 backgroundColor: "white",
               }}
             >
+              <Button
+                variant="outlined"
+                onClick={() => handleFeedbackTypeChange(null)}
+                sx={{ mb: 2 }}
+              >
+                ← Back to Feedback Type
+              </Button>
+
               <Typography
                 variant="h5"
                 gutterBottom
-                sx={{ fontWeight: "bold", textAlign: "center", mb: 3 }}
+                sx={{
+                  fontWeight: "bold",
+                  textAlign: "center",
+                  mb: 3,
+                  fontSize: { xs: "1.15rem", sm: "1.35rem", md: "1.5rem" },
+                }}
               >
                 Regular Class Feedback - Verify Registration
               </Typography>
-              <Alert severity="info" sx={{ mb: 3 }}>
+              <Alert
+                severity="info"
+                sx={{
+                  mb: 3,
+                  fontSize: { xs: "0.85rem", sm: "0.95rem" },
+                }}
+              >
                 Please enter the email address you used for course registration
               </Alert>
-              <Grid container spacing={2}>
+              <Grid container spacing={{ xs: 1.5, sm: 2 }}>
                 <Grid item xs={12}>
                   <TextField
                     fullWidth
@@ -397,8 +462,12 @@ export const Feedback = () => {
                     variant="outlined"
                   />
                 </Grid>
-                <Grid item xs={12} sx={{ mt: 2 }}>
-                  <Box display="flex" justifyContent="center">
+                <Grid item xs={12} sx={{ mt: 1 }}>
+                  <Box
+                    display="flex"
+                    justifyContent="center"
+                    sx={{ width: "100%" }}
+                  >
                     <Button
                       variant="contained"
                       onClick={handleEmailCheck}
@@ -408,7 +477,8 @@ export const Feedback = () => {
                       }
                       sx={{
                         height: "45px",
-                        minWidth: "200px",
+                        minWidth: { xs: "100%", sm: "200px" },
+                        maxWidth: { xs: "100%", sm: "260px" },
                         px: 4,
                       }}
                     >
@@ -420,26 +490,41 @@ export const Feedback = () => {
             </Box>
           )}
 
-          {/* Workshop Feedback - Personal Information */}
           {feedbackType === "workshop" && (
             <Box
               sx={{
-                mb: 4,
-                p: 4,
+                mb: { xs: 2.5, md: 4 },
+                p: { xs: 2, sm: 3, md: 4 },
+                "@media (min-width: 1200px) and (max-width: 1600px)": {
+                  p: 3,
+                },
                 border: "1px solid #e0e0e0",
                 borderRadius: 2,
                 boxShadow: 3,
                 backgroundColor: "white",
               }}
             >
+              <Button
+                variant="outlined"
+                onClick={() => handleFeedbackTypeChange(null)}
+                sx={{ mb: 2 }}
+              >
+                ← Back to Feedback Type
+              </Button>
+
               <Typography
                 variant="h5"
                 gutterBottom
-                sx={{ fontWeight: "bold", textAlign: "center", mb: 3 }}
+                sx={{
+                  fontWeight: "bold",
+                  textAlign: "center",
+                  mb: 3,
+                  fontSize: { xs: "1.15rem", sm: "1.35rem", md: "1.5rem" },
+                }}
               >
                 Participant Information
               </Typography>
-              <Grid container spacing={3}>
+              <Grid container spacing={{ xs: 2, sm: 2.5, md: 3 }}>
                 <Grid item xs={12} sm={6}>
                   <TextField
                     fullWidth
@@ -505,12 +590,14 @@ export const Feedback = () => {
             </Box>
           )}
 
-          {/* Regular Class - Student Details after verification */}
           {feedbackType === "regular" && emailVerified && (
             <Box
               sx={{
-                mb: 4,
-                p: 4,
+                mb: { xs: 2.5, md: 4 },
+                p: { xs: 2, sm: 3, md: 4 },
+                "@media (min-width: 1200px) and (max-width: 1600px)": {
+                  p: 3,
+                },
                 border: "1px solid #e0e0e0",
                 borderRadius: 2,
                 boxShadow: 3,
@@ -520,11 +607,16 @@ export const Feedback = () => {
               <Typography
                 variant="h5"
                 gutterBottom
-                sx={{ fontWeight: "bold", textAlign: "center", mb: 3 }}
+                sx={{
+                  fontWeight: "bold",
+                  textAlign: "center",
+                  mb: 3,
+                  fontSize: { xs: "1.15rem", sm: "1.35rem", md: "1.5rem" },
+                }}
               >
                 Your Course Details
               </Typography>
-              <Grid container spacing={3}>
+              <Grid container spacing={{ xs: 2, sm: 2.5, md: 3 }}>
                 <Grid item xs={12} sm={4}>
                   <TextField
                     fullWidth
@@ -567,7 +659,6 @@ export const Feedback = () => {
             </Box>
           )}
 
-          {/* Render Appropriate Feedback Form */}
           {feedbackType === "regular" && emailVerified && (
             <RegularClassFeedbackForm
               feedback={feedback}

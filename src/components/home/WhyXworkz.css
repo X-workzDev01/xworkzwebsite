@@ -1,4 +1,6 @@
+
 .why-xworkz {
+  width: 100%;
   padding: 80px 0;
   background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
 }
@@ -22,6 +24,8 @@
 }
 
 .why-xworkz-carousel {
+  width: 100%;
+  min-width: 0;
   margin-top: 50px;
   border-radius: 15px;
   overflow: hidden;
@@ -34,13 +38,18 @@
 }
 
 .carousel-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 390px;
   border-radius: 10px;
   object-fit: cover;
-  height: 390px;
+  object-position: center;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
 .carousel-text {
+  min-width: 0;
   padding: 20px 40px;
   display: flex;
   flex-direction: column;
@@ -53,6 +62,7 @@
   color: #1e2125;
   margin-bottom: 20px;
   position: relative;
+  overflow-wrap: anywhere;
 }
 
 .carousel-text h3::after {
@@ -70,9 +80,9 @@
   color: #878e99;
   line-height: 1.8;
   margin-top: 20px;
+  overflow-wrap: anywhere;
 }
 
-/* Custom carousel control styles */
 .carousel-control-prev,
 .carousel-control-next {
   width: 50px;
@@ -98,7 +108,6 @@
   opacity: 1;
 }
 
-/* Custom carousel control icons */
 .carousel-control-next-icon-custom,
 .carousel-control-prev-icon-custom {
   display: inline-block;
@@ -111,7 +120,6 @@
   text-align: center;
 }
 
-/* Custom indicator styles */
 .carousel-indicators {
   bottom: 20px;
 }
@@ -148,15 +156,66 @@
   color: #ff014f;
 }
 
+@media (min-width: 1200px) and (max-width: 1440px) {
+  .why-xworkz {
+    padding: 65px 0;
+  }
+
+  .why-xworkz .heading h2 {
+    font-size: 2.3rem;
+    margin-bottom: 16px;
+  }
+
+  .why-xworkz .heading p {
+    font-size: 1rem;
+  }
+
+  .why-xworkz-carousel {
+    margin-top: 40px;
+  }
+
+  .carousel-content {
+    min-height: 340px;
+    padding: 25px 0;
+  }
+
+  .carousel-image {
+    height: 320px;
+  }
+
+  .carousel-text {
+    padding: 18px 28px;
+  }
+
+  .carousel-text h3 {
+    font-size: 1.8rem;
+  }
+
+  .carousel-text p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 44px;
+    height: 44px;
+  }
+
+  .carousel-control-next-icon-custom,
+  .carousel-control-prev-icon-custom {
+    font-size: 24px;
+    line-height: 44px;
+  }
+}
+
 @media (max-width: 992px) {
   .why-xworkz .heading h2 {
     font-size: 2.2rem;
   }
-  
   .carousel-text {
     padding: 20px;
   }
-  
   .carousel-text h3 {
     font-size: 1.8rem;
   }
@@ -166,33 +225,29 @@
   .why-xworkz {
     padding: 60px 0;
   }
-  
   .carousel-content {
     padding: 20px 0;
     min-height: 300px;
   }
-  
   .carousel-image {
     height: 250px;
     margin-bottom: 20px;
   }
-  
   .carousel-text {
     text-align: center;
     padding: 0 15px;
   }
-  
   .carousel-text h3::after {
     left: 50%;
     transform: translateX(-50%);
   }
-  
+
   .carousel-control-prev,
   .carousel-control-next {
     width: 40px;
     height: 40px;
   }
-  
+
   .carousel-control-next-icon-custom,
   .carousel-control-prev-icon-custom {
     line-height: 40px;
@@ -204,28 +259,37 @@
   .why-xworkz .heading h2 {
     font-size: 1.8rem;
   }
-  
+
   .why-xworkz .heading p {
     font-size: 1rem;
   }
-  
+
   .carousel-text h3 {
     font-size: 1.5rem;
   }
-  
+
   .carousel-text p {
     font-size: 1rem;
   }
-  
+
   .carousel-control-prev,
   .carousel-control-next {
     width: 35px;
     height: 35px;
   }
-  
+
   .carousel-control-next-icon-custom,
   .carousel-control-prev-icon-custom {
     line-height: 35px;
     font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-xworkz-carousel *,
+  .why-xworkz-carousel *::before,
+  .why-xworkz-carousel *::after {
+    transition: none;
+    animation: none;
   }
 }

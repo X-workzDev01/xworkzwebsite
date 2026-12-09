@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import "./Companies.css";
 import axios from "axios";
@@ -10,7 +11,6 @@ const Companies = () => {
   useEffect(() => {
     const fetchCompanies = async () => {
       try {
-        // Fetch company data from GitHub
         const response = await axios.get(
           "https://raw.githubusercontent.com/x-workzdev/Xworkz-images/develop/Companies.json"
         );
@@ -31,7 +31,12 @@ const Companies = () => {
       <section className="companies-section" id="recruitment-partners">
         <div className="container">
           <div className="heading text-center">
-            <h2>Our <span>Recruitment Partners</span></h2>
+            <h2>
+              Our <span>Recruitment Partners</span>
+            </h2>
+            <p>
+              We are proud to be associated with top companies that recruit our trained professionals
+            </p>
             <div className="loading-spinner">Loading companies...</div>
           </div>
         </div>
@@ -44,10 +49,18 @@ const Companies = () => {
       <section className="companies-section" id="recruitment-partners">
         <div className="container">
           <div className="heading text-center">
-            <h2>Our <span>Recruitment Partners</span></h2>
+            <h2>
+              Our <span>Recruitment Partners</span>
+            </h2>
+            <p>
+              We are proud to be associated with top companies that recruit our trained professionals
+            </p>
             <div className="error-message">
               <p>{error}</p>
-              <button onClick={() => window.location.reload()} className="retry-btn">
+              <button
+                onClick={() => window.location.reload()}
+                className="retry-btn"
+              >
                 Try Again
               </button>
             </div>
@@ -74,24 +87,18 @@ const Companies = () => {
             <div className="marquee-content">
               {companyLogos.concat(companyLogos).map((company, index) => (
                 <div className="company-item" key={`${company.id}-${index}`}>
-                  <a
-                    href={company.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="company-link"
-                  >
+                  <div className="company-link">
                     <img
                       src={company.logo}
                       alt={company.name}
                       className="company-logo"
                       loading="lazy"
                       onError={(e) => {
-                        // Fallback for broken images
-                        e.target.src = "https://via.placeholder.com/80x80?text=Company";
+                        e.target.src =
+                          "https://via.placeholder.com/80x80?text=Company";
                       }}
                     />
-                    <span className="company-name">{company.name}</span>
-                  </a>
+                  </div>
                 </div>
               ))}
             </div>

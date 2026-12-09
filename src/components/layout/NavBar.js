@@ -155,11 +155,11 @@ function NavBar() {
             </Link>
           </li>
 
-          {/* <li className="nav-item">
+          <li className="nav-item">
             <Link to="/directions" className="nav-links" onClick={() => handleNavClick("/directions")}>
               Directions
             </Link>
-          </li> */}
+          </li>
 
           <li className="nav-item">
             <Link to="/reviews" className="nav-links" onClick={() => handleNavClick("/reviews")}>

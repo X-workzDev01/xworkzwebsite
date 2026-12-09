@@ -1,3 +1,4 @@
+
 import React, { useEffect } from "react";
 import { Team } from "../Team/Team";
 import "./About.css";
@@ -360,3 +361,4 @@ export const About = () => {
     </div>
   );
 };
+
